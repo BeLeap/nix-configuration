@@ -4,9 +4,9 @@ _: {
       (_: {
         programs.obsidian = {
           enable = true;
-          vaults.personal = {
+          vaults.obsidian = {
             enable = true;
-            target = "Sync/Personal";
+            target = "Documents/Obsidian";
             settings.extraFiles."daily-notes.json".text = builtins.toJSON {
               folder = "01_Journal";
             };
