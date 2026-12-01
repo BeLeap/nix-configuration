@@ -3,11 +3,11 @@
     inputs.try.homeModules.default
     ({pkgs, ...}: let
       tryPackage = inputs.try.packages.${pkgs.stdenv.hostPlatform.system}.default.override {
-        ruby = pkgs.ruby_3_3;
+        ruby = pkgs.ruby;
       };
     in {
       home.packages = [
-        pkgs.ruby_3_3
+        pkgs.ruby
         tryPackage
       ];
       programs.try = {
