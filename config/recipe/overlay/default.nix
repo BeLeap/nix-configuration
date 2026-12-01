@@ -38,6 +38,9 @@ _: {
             };
           };
           discord = withoutBundledModules prev.discord;
+          mycli = prev.mycli.overridePythonAttrs (old: {
+            pythonRelaxDeps = (old.pythonRelaxDeps or []) ++ ["pycryptodomex"];
+          });
           direnv-instant = (prev.callPackage "${inputs.direnv-instant}/default.nix" {}).overrideAttrs (old: {
             checkFlags =
               (old.checkFlags or [])

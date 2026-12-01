@@ -72,7 +72,6 @@ _: {
             vault-bin
             ts
             gettext
-            minio-client
             ulid
             unstable.utm
           ];
