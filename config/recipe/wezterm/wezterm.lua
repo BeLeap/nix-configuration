@@ -7,6 +7,31 @@ local copy_mode = nil
 if wezterm.gui then
   copy_mode = wezterm.gui.default_key_tables().copy_mode
   table.insert(copy_mode, { key = 'j', mods = 'CMD', action = act.QuickSelect })
+  table.insert(copy_mode, {
+    key = 'e',
+    mods = 'NONE',
+    action = wezterm.action_callback(function(window, pane)
+      local text = pane:get_logical_lines_as_text(
+        pane:get_dimensions().scrollback_rows
+      )
+
+      local name = os.tmpname()
+      local file = assert(io.open(name, 'w'))
+      file:write(text)
+      file:close()
+
+      window:perform_action(
+        act.SpawnCommandInNewTab {
+          args = {
+            'sh', '-c',
+            'nvim -R +G "$1"; rm -f "$1"',
+            'sh', name,
+          },
+        },
+        pane
+      )
+    end),
+  })
 end
 
 config.default_prog = { '@zsh@', '-l' }
