@@ -28,6 +28,7 @@ _: {
               diff-formatter = "delta";
               conflict-marker-style = "git";
               diff-editor = ["nvim" "-c" "HunkDiffEditor $left $right $output"];
+              diff-instructions = false;
             };
             merge-tools.delta = {
               program = "${lib.getExe pkgs.delta}";
