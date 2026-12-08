@@ -1,0 +1,8 @@
+# Remove try from development environments
+
+- User requested removing try after investigating new-tab startup latency. Prior context: `.journal/2026-07-08/add-try-cli.md`, `.journal/2026-11-30/diagnose-zsh-startup.md`, and `~/ws/sp/.journal/2026-12-08/wezterm-tab-startup-diagnosis.md`.
+- Removed try from the development recipe, deleted its dedicated recipe (including the Ruby dependency installed specifically for try), and removed the flake input. `nix flake lock` pruned only try and its now-unreferenced dependencies; unrelated pins were not updated.
+- Validation passed: Alejandra, deadnix, and statix on changed Nix files. Targeted Darwin/Home Manager evaluation returned `tryOptionPresent=false`, `tryPackages=[]`, `tryInitPresent=false`. The generated `.zshrc` derivation built successfully and its text contains no `try init` hook.
+- Full `beleap-m1air` system evaluation succeeded and the build started, but it also required a WezTerm compilation unrelated to this removal. Interrupted this task's build rather than waiting for that compilation; full system build is not verified. A separate pre-existing `nh`/Nix build was observed and was not stopped.
+- An initial concurrent evaluation timed out at 60 seconds with an eval-cache SQLite busy warning. A subsequent targeted evaluation completed with the same warning and the results above.
+- Not activated: `sudo -n true` reports a password is required. Apply with `cd ~/nix-configuration && nh darwin switch`, then open a new tab. Existing running shells retain their previously defined try function until restarted. Workspace directories under `~/ws` were not removed.

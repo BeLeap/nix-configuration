@@ -18,7 +18,6 @@ _: {
     "nodejs"
     "linux-builder"
     "pi"
-    "try"
   ];
   home = [
     (

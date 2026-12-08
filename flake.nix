@@ -67,7 +67,6 @@
     direnv-overlay.url = "github:BeLeap/direnv-overlay";
     direnv-instant.url = "github:Mic92/direnv-instant/1.2.0";
     jj-starship.url = "github:dmmulroy/jj-starship/v0.7.1";
-    try.url = "github:tobi/try/v1.9.0";
     nixvim.url = "github:nix-community/nixvim";
   };
 
