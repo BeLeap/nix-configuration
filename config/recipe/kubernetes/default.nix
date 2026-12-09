@@ -19,7 +19,8 @@ _: {
           file.".kube/kuberc".source = ./kuberc.yaml;
 
           shellAliases = {
-            k = "kubectl-check";
+            k = "kubectl";
+            kubectl = "kubectl --kuberc=${./kuberc-interactive.yaml}";
             ku = "k9s";
           };
         };
