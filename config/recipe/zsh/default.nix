@@ -54,9 +54,8 @@
             }
             add-zsh-hook precmd set-shell-terminal-title
 
-            # Kubernetes completion, including the short `k` alias.
+            # Use kubectl's packaged completion, loaded on demand through fpath.
             if (( $+commands[kubectl] )); then
-              source <(kubectl completion zsh)
               # `k` expands to `kubectl-check`, so register that command too.
               compdef _kubectl kubectl-check
             fi
