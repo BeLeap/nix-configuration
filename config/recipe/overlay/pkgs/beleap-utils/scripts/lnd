@@ -3,4 +3,4 @@ if [[ -z "${target}" ]]; then
   exit 1
 fi
 
-ln -s ${target} .
+ln -s "${target}" .
