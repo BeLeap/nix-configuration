@@ -10,7 +10,7 @@ _: {
       programs.firefox.profiles."beleap".extensions.packages = with pkgs.nur.repos.rycee.firefox-addons; [
         onepassword-password-manager
       ];
-      packages = with pkgs; [
+      home.packages = with pkgs; [
         anki
       ];
     })
