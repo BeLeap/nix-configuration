@@ -11,7 +11,7 @@ _: {
         onepassword-password-manager
       ];
       home.packages = with pkgs; [
-        anki
+        anki-bin
       ];
     })
   ];
