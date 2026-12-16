@@ -75,8 +75,8 @@
               tuiMode = "regular";
               theme = "gruvbox";
               enabledModels = [
-                "gpt-6-astra"
-                "gpt-6.1-sol"
+                "gpt-6.3-astra"
+                "gpt-6.2-sol"
                 "gpt-6-luna"
                 "openrouter/z-ai/glm-5.2"
                 "ollama/qwen3.5:4b"
