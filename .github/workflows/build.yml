@@ -15,11 +15,11 @@ jobs:
           fetch-depth: 0
       - uses: cachix/install-nix-action@v31
       - name: alejandra format check
-        run: nix run nixpkgs#alejandra -- --check .
+        run: nix develop --accept-flake-config --command alejandra --check .
       - name: deadnix
-        run: nix run nixpkgs#deadnix -- --fail .
+        run: nix develop --accept-flake-config --command deadnix --fail .
       - name: statix
-        run: nix run nixpkgs#statix -- check .
+        run: nix develop --accept-flake-config --command statix check .
 
   success:
     name: success
