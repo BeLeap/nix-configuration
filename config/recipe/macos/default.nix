@@ -35,6 +35,7 @@
 
           defaults = {
             dock.autohide = true;
+            WindowManager.EnableStandardClickToShowDesktop = false;
 
             dock.persistent-apps = [
               {app = "${pkgs.wireshark}/Applications/Wireshark.app";}
