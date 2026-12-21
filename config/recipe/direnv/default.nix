@@ -13,7 +13,6 @@
 
             silent = true;
 
-            mise.enable = true;
             config = {
               load_dotenv = true;
               warn_timeout = "1m";
