@@ -10,10 +10,8 @@ query="$*"
 new_session_option='New Session'
 
 list_workspace_options() {
-  find "$workspace_root" -mindepth 1 -maxdepth 1 -type d -print0 |
-    while IFS= read -r -d '' directory; do
-      basename "$directory"
-    done || return
+  LC_ALL=C ls -1At --time=birth --indicator-style=slash --quoting-style=literal -- "$workspace_root" |
+    sed -n 's|/$||p' || return
 
   printf '%s\n' "$new_session_option"
 }
@@ -27,7 +25,8 @@ else
 fi
 
 if selection_output=$(
-  printf '%s\n' "$workspace_options" | fzf --query "$query" --prompt='wts> '
+  # fzf's default layout displays the first input at the bottom.
+  printf '%s\n' "$workspace_options" | fzf --layout=default --no-sort --no-tac --query "$query" --prompt='wts> '
 ); then
   :
 else
