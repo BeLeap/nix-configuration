@@ -2,7 +2,12 @@
   inputs,
   host,
   ...
-}: {
+}: let
+  localModel = import ../ollama/pi-model.nix;
+  localModelRef = "ollama-local/${localModel.id}";
+in {
+  includes = ["ollama"];
+
   darwin = {
     home = [
       ({pkgs, ...}: {
@@ -80,7 +85,12 @@
                 "gpt-6-luna"
                 "openrouter/z-ai/glm-5.2"
                 "ollama/qwen3.5:4b"
+                localModelRef
               ];
+              compaction.modelOverrides.${localModelRef} = {
+                reserveTokens = 4096;
+                keepRecentTokens = 2048;
+              };
               packages = [
                 "npm:@graelo/pi-vim"
                 "https://github.com/BeLeap/i-have-adhd-and-aphantasia"
@@ -126,6 +136,16 @@
                       };
                     }
                   ];
+                };
+                ollama-local = {
+                  baseUrl = "http://127.0.0.1:11434/v1";
+                  api = "openai-completions";
+                  apiKey = "ollama";
+                  compat = {
+                    supportsDeveloperRole = false;
+                    maxTokensField = "max_tokens";
+                  };
+                  models = [localModel];
                 };
               };
             };
