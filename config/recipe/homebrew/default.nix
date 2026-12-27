@@ -14,7 +14,6 @@ _: {
           brews = ["mas"];
           casks = [
             "meetingbar"
-            "karabiner-elements"
             "wireshark-chmodbpf"
             "gureumkim"
           ];

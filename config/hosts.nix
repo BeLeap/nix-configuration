@@ -9,6 +9,7 @@
       "homebrew"
       "workstation"
       "beleap-m1air"
+      "karabiner"
       "personal"
       "discord"
       "onedrive"
@@ -26,6 +27,7 @@
       "homebrew"
       "workstation"
       "beleap-macmini"
+      "karabiner"
       "personal"
       "discord"
       "onedrive"
@@ -44,6 +46,7 @@
       "homebrew"
       "workstation"
       "work"
+      "karabiner"
       "homerow"
     ];
   }
