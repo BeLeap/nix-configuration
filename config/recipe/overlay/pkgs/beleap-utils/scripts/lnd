@@ -1,4 +1,4 @@
-coproc FD_DIRS { fd . "$HOME/" --type d; }
+coproc FD_DIRS { exec fd . "$HOME/" --type d; }
 fd_pid=$FD_DIRS_PID
 fd_read_fd=${FD_DIRS[0]}
 
