@@ -1,4 +1,30 @@
-target=$(fd . ~/ --type d | fzf)
+coproc FD_DIRS { fd . "$HOME/" --type d; }
+fd_pid=$FD_DIRS_PID
+fd_read_fd=${FD_DIRS[0]}
+
+target=$(fzf <&"$fd_read_fd")
+
+fd_stopped=0
+if kill -0 "$fd_pid" 2>/dev/null; then
+  if kill -TERM "$fd_pid" 2>/dev/null; then
+    fd_stopped=1
+  elif kill -0 "$fd_pid" 2>/dev/null; then
+    printf 'lnd: failed to stop fd process %s\n' "$fd_pid" >&2
+    exit 1
+  fi
+fi
+exec {fd_read_fd}<&-
+
+if wait "$fd_pid"; then
+  fd_status=0
+else
+  fd_status=$?
+fi
+if (( fd_status != 0 && (fd_stopped == 0 || fd_status != 143) )); then
+  printf 'lnd: fd failed with status %d\n' "$fd_status" >&2
+  exit "$fd_status"
+fi
+
 if [[ -z "${target}" ]]; then
   exit 1
 fi
