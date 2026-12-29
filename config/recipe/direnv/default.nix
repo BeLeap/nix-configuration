@@ -23,7 +23,7 @@
             enable = true;
             package = pkgs.direnv-instant;
             settings = {
-              mux_delay = 1;
+              mux_delay = 3;
             };
           };
         };
