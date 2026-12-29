@@ -83,6 +83,7 @@
               ];
               packages = [
                 "npm:@graelo/pi-vim"
+                "npm:@nijaru/pi-fast-mode"
                 "https://github.com/BeLeap/i-have-adhd-and-aphantasia"
                 "npm:@upstash/context7-pi"
                 "npm:pi-btw"
