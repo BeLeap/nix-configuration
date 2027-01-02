@@ -3,6 +3,8 @@
   host,
   ...
 }: {
+  includes = ["ollama"];
+
   darwin = {
     home = [
       ({pkgs, ...}: {
@@ -100,7 +102,7 @@
             ".pi/agent/models.json".text = builtins.toJSON {
               providers = {
                 ollama = {
-                  baseUrl = "http://beleap-macmini:11434/v1";
+                  baseUrl = "http://127.0.0.1:11434/v1";
                   api = "openai-completions";
                   apiKey = "ollama";
                   compat = {
@@ -111,7 +113,7 @@
                   models = [
                     {
                       id = "qwen3.5:4b";
-                      name = "Qwen3.5 4B (beleap-macmini)";
+                      name = "Qwen3.5 4B (local Ollama)";
                       reasoning = false;
                       input = ["text" "image"];
                       contextWindow = 32768;
