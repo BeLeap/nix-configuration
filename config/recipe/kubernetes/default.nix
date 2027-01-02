@@ -20,7 +20,7 @@ _: {
 
           shellAliases = {
             k = "kubectl";
-            kubectl = "kubectl --kuberc=${./kuberc-interactive.yaml}";
+            kubectl = "KUBERC=${./kuberc-interactive.yaml} kubectl";
             ku = "k9s";
           };
         };
