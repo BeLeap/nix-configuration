@@ -42,6 +42,8 @@ _: {
             };
 
             settings = {
+              config-version = 2;
+              persistent-workspaces = map toString (lib.range 1 10);
               default-root-container-layout = "tiles";
 
               key-mapping = {
