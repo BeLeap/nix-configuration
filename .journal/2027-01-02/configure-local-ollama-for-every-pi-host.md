@@ -18,3 +18,8 @@
 
 - Model pulls remain explicit to avoid adding network-dependent activation/startup behavior. After applying the configuration on each host, run `ollama pull qwen3.5:4b` once.
 - NixOS VM profiles currently allocate 4 GiB; monitor memory use with the 4B model and lower the model size if a VM cannot load it comfortably.
+
+## Validation update after rebasing onto current master
+
+- Alejandra, Nix parsing, Node syntax, and generated Pi/Ollama setting evaluations passed for all seven hosts after the rebase.
+- The full Darwin build against the updated flake lock exceeded the 30-minute command timeout. A focused M1 Air build was then stopped while still fetching/building a 1.3 GiB dependency closure. The all-three-Darwin build and recipe-graph check passed before the rebase, against the prior lock state.
